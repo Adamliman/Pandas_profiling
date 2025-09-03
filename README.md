@@ -1,80 +1,81 @@
 ﻿# Pandas_profiling
-# 🩺 Analyse du Dataset Diabète
+# 🩺 Diabetes Dataset Analysis
 
-Ce projet explore un dataset médical contenant des mesures physiologiques et des indicateurs liés au diagnostic du diabète. L'objectif est d'identifier des tendances, des corrélations et des problèmes potentiels tels que les valeurs manquantes ou aberrantes.
+This project explores a medical dataset containing physiological measurements and indicators related to diabetes diagnosis. The goal is to identify trends, correlations, and potential issues such as missing or anomalous values.
 
 ---
 
-## 📊 Description des Colonnes
+## 📊 Column Descriptions
 
-| Colonne                   | Description                                                                 |
+| Column                    | Description                                                                 |
 |---------------------------|-----------------------------------------------------------------------------|
-| `Pregnancies`             | Nombre de grossesses                                                        |
-| `Glucose`                 | Concentration de glucose plasmatique (test de tolérance au glucose)         |
-| `BloodPressure`           | Pression artérielle diastolique (mm Hg)                                     |
-| `SkinThickness`           | Épaisseur du pli cutané tricipital (mm)                                     |
-| `Insulin`                 | Insuline sérique sur 2 heures (mu U/ml)                                     |
-| `BMI`                     | Indice de masse corporelle (poids en kg / taille en m²)                     |
-| `DiabetesPedigreeFunction`| Fonction de pedigree du diabète (influence génétique)                       |
-| `Age`                     | Âge du patient (années)                                                     |
-| `Outcome`                 | Diagnostic du diabète (0 = Non, 1 = Oui)                                    |
+| `Pregnancies`             | Number of times the patient was pregnant                                    |
+| `Glucose`                 | Plasma glucose concentration (oral glucose tolerance test)                  |
+| `BloodPressure`           | Diastolic blood pressure (mm Hg)                                            |
+| `SkinThickness`           | Triceps skinfold thickness (mm)                                             |
+| `Insulin`                 | 2-Hour serum insulin (mu U/ml)                                              |
+| `BMI`                     | Body Mass Index (weight in kg / height in m²)                               |
+| `DiabetesPedigreeFunction`| Diabetes pedigree function (genetic influence measure)                      |
+| `Age`                     | Age of the patient (years)                                                  |
+| `Outcome`                 | Diabetes diagnosis result (0 = No, 1 = Yes)                                 |
 
 ---
 
-## 🧮 Étape 1 : Exploration avec Pandas
+## 🧮 Step 1: Exploration with Pandas
 
-### 🔍 Chargement et Informations Générales
-- Chargement du dataset avec `pandas.read_csv()`
-- Affichage des colonnes, types de données, et utilisation mémoire via `info()`
-- Identification des valeurs manquantes ou nulles (ex. `df.isnull().sum()`)
+### 🔍 Loading and General Info
+- Load the dataset using `pandas.read_csv()`
+- Display column names, data types, and memory usage with `info()`
+- Identify missing or zero values (e.g., `df.isnull().sum()`)
 
-### 📈 Analyse Descriptive
-- Utilisation de `describe()` pour obtenir les statistiques :
-  - Moyenne, minimum, maximum, quartiles
-- Détection de valeurs incohérentes (ex. `Glucose = 0`, `BMI = 0`)
-
----
-
-## 📑 Étape 2 : Exploration avec ydata-profiling
-
-### 📋 Rapport Interactif
-- Génération du rapport avec `ProfileReport(df)`
-- Contenu du rapport :
-  - Types de colonnes, valeurs uniques, valeurs manquantes
-  - Distributions des variables numériques
-  - Matrices de corrélation
-  - Détection des outliers
-
-### 🔎 Analyse du Rapport
-- Colonnes critiques avec valeurs manquantes : `Glucose`, `Insulin`, `BMI`
-- Corrélations intéressantes :
-  - `Glucose` fortement corrélé avec `Outcome`
-  - `Age` et `Pregnancies` montrent des tendances avec le diagnostic
-- Anomalies détectées dans `SkinThickness` et `Insulin`
+### 📈 Descriptive Analysis
+- Use `describe()` to get statistics:
+  - Mean, min, max, quartiles
+- Detect unrealistic values (e.g., `Glucose = 0`, `BMI = 0`)
 
 ---
 
-## 📝 Étape 3 : Synthèse des Observations
+## 📑 Step 2: Exploration with ydata-profiling
 
-### 📌 Points Clés
-- Glucose élevé souvent associé à un diagnostic positif
-- Corrélation modérée entre `BMI` et `Outcome`
-- Valeurs nulles ou zéro fréquentes dans `Insulin`, `SkinThickness`, `BloodPressure`
+### 📋 Interactive Report
+- Generate report using `ProfileReport(df)`
+- Report includes:
+  - Column types, unique values, missing values
+  - Distributions of numerical variables
+  - Correlation matrices
+  - Detection of outliers
 
-### 🛠️ Recommandations
-- Imputation des valeurs manquantes (moyenne, médiane ou modèles)
-- Traitement des outliers (winsorisation ou suppression)
-- Exploration de modèles prédictifs (régression logistique, arbres de décision)
-
----
-
-## 🚀 Prochaines Étapes
-
-- Nettoyage approfondi des données
-- Visualisations avec `matplotlib` ou `seaborn`
-- Modélisation avec `scikit-learn`
-- Évaluation des performances (accuracy, recall, precision)
+### 🔎 Report Analysis
+- Key columns with missing values: `Glucose`, `Insulin`, `BMI`
+- Notable correlations:
+  - `Glucose` strongly correlated with `Outcome`
+  - `Age` and `Pregnancies` show trends with diagnosis
+- Anomalies found in `SkinThickness` and `Insulin`
 
 ---
 
+## 📝 Step 3: Summary of Observations
+
+### 📌 Key Findings
+- High glucose levels often linked to positive diagnosis
+- Moderate correlation between `BMI` and `Outcome`
+- Frequent zero or missing values in `Insulin`, `SkinThickness`, `BloodPressure`
+
+### 🛠️ Recommendations
+- Impute missing values (mean, median, or model-based)
+- Handle outliers (e.g., winsorization or removal)
+- Explore predictive modeling (logistic regression, decision trees)
+
+---
+
+## 🚀 Next Steps
+
+- Deep data cleaning
+- Visualizations with `matplotlib` or `seaborn`
+- Modeling with `scikit-learn`
+- Performance evaluation (accuracy, recall, precision)
+
+---
+
+> 📂 This file accompanies the notebook [`profiling_checkpoint1.ipynb`](https://github.com/Adamliman/Pandas_profiling/blob/main/profiling_checkpoint1.ipynb).
 
